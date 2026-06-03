@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Registered Users</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: #222;
+        }
+
+        .navbar {
+            background-color: #0d6efd;
+            color: white;
+            padding: 14px 18px;
+            font-size: 16px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 18px;
+            font-size: 14px;
+        }
+
+        .container {
+            width: 90%;
+            margin: 0 auto;
+        }
+
+        h1 {
+            margin-top: 25px;
+            font-size: 34px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th {
+            background-color: #cceff6;
+            text-align: left;
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+
+        td {
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f7f7f7;
+        }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    Registration and Login System
+    <a th:href="@{/register}">Register</a>
+    <a th:href="@{/logout}">Logout</a>
+</div>
+
+<div class="container">
+    <h1>Registered Users</h1>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Email</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="user : ${users}">
+            <td th:text="${user.name}">Tom</td>
+            <td th:text="${user.phone}">555 222-9685</td>
+            <td th:text="${user.email}">tom@mail.com</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>
